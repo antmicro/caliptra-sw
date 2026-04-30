@@ -342,6 +342,13 @@ fn handle_auth_debug_unlock_token(
         let mut mldsa_msg = Array4x16::default();
         digest_op.finalize(&mut mldsa_msg)?;
 
+        // Reverse endianness
+        let mut bytes: [u32; 16] = [0; 16];
+        for (i, chunk) in mldsa_msg.as_bytes().chunks(4).enumerate() {
+            bytes[i] = u32::from_be_bytes(chunk.try_into().unwrap());
+        }
+        let mldsa_msg = Array4x16::from(bytes);
+
         let result = env.mldsa87.verify(
             &Mldsa87PubKey::from(&token.mldsa_public_key),
             &mldsa_msg,

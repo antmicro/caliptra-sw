@@ -3,7 +3,7 @@
 # the caliptra-registers crate.
 [submodule "hw/latest/rtl"]
 	path = hw/latest/rtl
-	url = https://github.com/chipsalliance/caliptra-rtl
+	url = https://github.com/antmicro/caliptra-rtl
 	branch = main
 [submodule "dpe"]
 	path = dpe
@@ -14,4 +14,4 @@
 	url = https://github.com/chipsalliance/i3c-core.git
 [submodule "hw/latest/caliptra-ss"]
 	path = hw/latest/caliptra-ss
-	url = https://github.com/chipsalliance/caliptra-ss.git
+	url = https://github.com/antmicro/caliptra-ss.git
